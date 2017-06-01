@@ -15,6 +15,11 @@
 You may be tempted to set the `port` equal to the Node server listening port, but it's actually the Chrome remote debug port!
 The `url` must be the same as the actual URL to your web app under test.
 
+Alternatively you can manually launch chrome as follows:
+```
+C:\Users\thiles>"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9223 --user-data-dir=c:\data\chrome-debug http://localhost:3000
+```
+
 3. Create a Chrome `attach` configuration in .vscode/launch.json like the following:
 ```json
         {
