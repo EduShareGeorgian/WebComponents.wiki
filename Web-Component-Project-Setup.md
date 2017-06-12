@@ -62,12 +62,6 @@ Is this ok? (yes)
 C:\data\githubShared\WebComponents\myNewWidget>
 ```
 
-### Install Bundler (Webpack)
-
-`npm install -g webpack`
-  
-The bundle loads all the web assets and creates an optimized Javascript file for the web component.  The chain of loaders controllers the order and product of the bundling process.
-
 ### Install React Component packages
 
 `npm install --save react react-dom`
@@ -141,3 +135,9 @@ The bundle loads all the web assets and creates an optimized Javascript file for
   ]
 }
 ```
+
+### Install Bundler (Webpack)
+
+`npm install -g webpack`
+  
+The bundle loads all the web assets and creates an optimized Javascript file for the web component.  Webpack is configured with a pipeline of `loaders`, each responsible for a transformation of input to output to the next loader in the chain/pipeline, the last of which is the file output. 
