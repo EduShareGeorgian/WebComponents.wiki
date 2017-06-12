@@ -7,7 +7,61 @@
 This will create a package.json.
 
 `npm init`
- 
+  
+#### Example NPM init
+```
+C:\data\githubShared\WebComponents\myNewWidget>npm init
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+
+See `npm help json` for definitive documentation on these fields
+and exactly what they do.
+
+Use `npm install <pkg> --save` afterwards to install a package and
+save it as a dependency in the package.json file.
+
+Press ^C at any time to quit.
+name: (myNewWidget) my-new-widget
+version: (1.0.0)
+description: My new widget.
+entry point: (index.js)
+test command: jest
+git repository: https://github.com/EduShareGeorgian/WebComponents
+keywords: react,component
+author: Todd Hiles
+license: (ISC) MIT
+About to write to C:\data\githubShared\WebComponents\myNewWidget\package.json:
+
+{
+  "name": "my-new-widget",
+  "version": "1.0.0",
+  "description": "My new widget.",
+  "main": " ",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EduShareGeorgian/WebComponents.git"
+  },
+  "keywords": [
+    "react",
+    "component"
+  ],
+  "author": "Todd Hiles",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/EduShareGeorgian/WebComponents/issues"
+  },
+  "homepage": "https://github.com/EduShareGeorgian/WebComponents#readme"
+}
+
+
+Is this ok? (yes)
+
+C:\data\githubShared\WebComponents\myNewWidget>
+```
+
 ### Install Bundler (Webpack)
 
 `npm install -g webpack`
