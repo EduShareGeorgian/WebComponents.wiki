@@ -1,6 +1,5 @@
 ### Create a new directory within the root of this repo
 
-eg.
 `mkdir myNewWidget`
 
 ### Initialize Project
