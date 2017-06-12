@@ -69,7 +69,7 @@ C:\data\githubShared\WebComponents\myNewWidget>
 ### Typescript setup 
 
 #### Install the NPM packages
-`npm install --save-dev typescript awesome-typescript-loader source-map-loader`
+`npm install --save-dev typescript`
 
 #### Configure Typescript
 
@@ -136,8 +136,72 @@ C:\data\githubShared\WebComponents\myNewWidget>
 }
 ```
 
-### Install Bundler (Webpack)
+### Install Bundler and Loaders (Webpack)
 
 `npm install -g webpack`
   
 The bundle loads all the web assets and creates an optimized Javascript file for the web component.  Webpack is configured with a pipeline of `loaders`, each responsible for a transformation of input to output to the next loader in the chain/pipeline, the last of which is the file output. 
+
+`npm install --save-dev awesome-typescript-loader babel-loader source-map-loader`
+
+* `awesome-typescript-loader` uses the local `tsconfig.json` and is the first loader to process the input.
+* `babel-loader` uses the local babel configuration within the `babel` configuration section of the `package.json`
+* `source-map-loader` re-processes any source-maps
+
+
+#### Configure Webpack
+
+```javascript
+var path = require('path');
+var webpack = require('webpack');
+
+module.exports = {
+    entry: './index.js',
+    output: {
+        path: __dirname + "/dist",
+        filename: 'PlaceOfInterest.js',
+        publicPath: '/components/'
+    },
+    // Enable sourcemaps for debugging webpack's output.
+    devtool: "source-map",
+    resolve: {
+        // Add '.ts' and '.tsx' as resolvable extensions.
+        extensions: [".ts", ".tsx", ".js", ".jsx", ".json"]
+    },
+
+    module: {
+        // Important: The Loader Pipeline processing order is reverse of this list.  The first loader to process an input file is the last loader in this list.
+        loaders: [
+            // All output '.js' files will have any sourcemaps re-processed by 'source-map-loader'.
+            {
+                enforce: "pre",
+                test: /\.js$/,
+                loader: "source-map-loader"
+            },
+            {
+                test: /.[tj]sx?$/,
+                loader: 'babel-loader',
+                include: path.join(__dirname, 'components'),
+                exclude: /node_modules/,
+                query: {
+                    presets: ['es2015', 'react']
+                }
+            },
+            // All files with a '.ts' or '.tsx' extension will be handled by 'awesome-typescript-loader'.
+            {
+                test: /\.tsx?$/,
+                loader: "awesome-typescript-loader"
+            },
+        ]
+    },
+    // When importing a module whose path matches one of the following, just
+    // assume a corresponding global variable exists and use that instead.
+    // This is important because it allows us to avoid bundling all of our
+    // dependencies, which allows browsers to cache those libraries between builds.
+    externals: {
+        "react": "React",
+        "react-dom": "ReactDOM",
+        "office-ui-fabric-react": "OfficeUiFabricReact"
+    }
+};
+```
