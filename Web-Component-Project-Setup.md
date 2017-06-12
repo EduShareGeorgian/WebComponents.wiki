@@ -1,33 +1,30 @@
-# Create a new directory within the root of this repo
+### Create a new directory within the root of this repo
 
 eg.
 `mkdir myNewWidget`
 
-# Initialize Project
+### Initialize Project
 
 This will create a package.json.
 
 `npm init`
  
-# Install Webpack
+### Install Bundler (Webpack)
 
-### For all NPM Projects (associated with user)
 `npm install -g webpack`
+  
+The bundle loads all the web assets and creates an optimized Javascript file for the web component.  The chain of loaders controllers the order and product of the bundling process.
 
-### Within Project (doesn't work in windows!)
-`npm install --save-dev webpack`
-
-
-# Setup for React Component development
+### Install React Component packages
 
 `npm install --save react react-dom`
 
-# Setup for Typescript 
+### Typescript setup 
 
-## Install the NPM packages
+#### Install the NPM packages
 `npm install --save-dev typescript awesome-typescript-loader source-map-loader`
 
-## Configure Typescript
+#### Configure Typescript
 
 ```json
 {
