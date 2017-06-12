@@ -149,7 +149,9 @@ The bundle loads all the web assets and creates an optimized Javascript file for
 * `source-map-loader` re-processes any source-maps
 
 
-#### Configure Webpack
+### Configure Webpack
+
+`webpack.config.js`
 
 ```javascript
 var path = require('path');
