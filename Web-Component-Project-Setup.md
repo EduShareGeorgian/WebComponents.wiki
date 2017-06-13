@@ -140,13 +140,13 @@ C:\data\githubShared\WebComponents\myNewWidget>
 
 `npm install -g webpack`
   
-The bundle loads all the web assets and creates an optimized Javascript file for the web component.  Webpack is configured with a pipeline of `loaders`, each responsible for a transformation of input to output to the next loader in the chain/pipeline, the last of which is the file output. 
+The bundler loads all resources associated with a specified main entry point and creates an optimized output file containing only what is required.  The Webpack bundler is configured with a pipeline of `loaders`, each responsible for a transformation of input to output to the next loader in the chain/pipeline, the last of which is the file output. 
 
 `npm install --save-dev awesome-typescript-loader babel-loader source-map-loader`
 
-* `awesome-typescript-loader` uses the local `tsconfig.json` and is the first loader to process the input.
-* `babel-loader` uses the local babel configuration within the `babel` configuration section of the `package.json`
-* `source-map-loader` re-processes any source-maps
+* [awesome-typescript-loader](https://github.com/s-panferov/awesome-typescript-loader) uses the local `tsconfig.json` and is the first loader to process the input.
+* [babel-loader](https://github.com/babel/babel-loader) uses the local babel configuration within the `babel` configuration section of the `package.json` or otherwise the `.babelrc`
+* [source-map-loader](https://github.com/webpack-contrib/source-map-loader) re-processes any source-maps to ensure useful browser behaviour.  
 
 
 ### Configure Webpack
