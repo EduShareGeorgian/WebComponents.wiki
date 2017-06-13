@@ -140,7 +140,7 @@ C:\data\githubShared\WebComponents\myNewWidget>
 
 `npm install -g webpack`
   
-The bundler loads all resources associated with a specified main entry point and creates an optimized output file containing only what is required.  The Webpack bundler is configured with a pipeline of `loaders`, each responsible for a transformation of input to output to the next loader in the chain/pipeline, the last of which is the file output. 
+The bundler loads all resources associated with a specified main entry point and creates an optimized output file containing only what is required.  The Webpack bundler is configured with an ordered set of `rules`, previously called `loaders`, each responsible for transforming input to output. 
 
 `npm install --save-dev awesome-typescript-loader babel-loader source-map-loader`
 
@@ -207,3 +207,5 @@ module.exports = {
     }
 };
 ```
+
+_TODO: Ensure a minified verison of office-ui-fabric-react is assigned to the OfficeUiFabricReact global variable _
